@@ -1,0 +1,24 @@
+{
+  "name": "inacms",
+  "version": "0.0.0",
+  "description": "inaCMS is not a CMS",
+  "license": "GPL-3.0-or-later",
+  "author": "dimomarg",
+  "type": "module",
+  "main": "./lib/app.ts",
+  "bin": {
+    "inacms": "./lib/app.ts"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 0",
+    "serve_dimomargGithubIo": "node ./ ../dimomargGithubIo/ --serve"
+  },
+  "devDependencies": {
+    "@types/minimist": "^1.2.5",
+    "@types/node": "^26.6.11",
+    "typescript": "6.x"
+  },
+  "dependencies": {
+    "minimist": "^1.2.8"
+  }
+}

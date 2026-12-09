@@ -29,4 +29,12 @@ export class Category{
 
     name: string;
     parent: Category | undefined;
+
+    toString(): string{
+        const result = "/"+this.name;
+        if (this.parent === undefined){
+            return result;
+        }
+        return this.parent.toString()+result;
+    }
 }

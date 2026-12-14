@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # Generated documentation
 docs/
+
+# Test folder
+test/

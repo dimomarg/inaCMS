@@ -1,4 +1,5 @@
 import minimist from "minimist";
+import * as path from "node:path";
 
 export class Arguments{
     static parseArgs(args:string[]) : Arguments{
@@ -9,17 +10,17 @@ export class Arguments{
         }
 
         if (typeof(minimistResult._[0]) === "string"){
-            result.homeDirectory = minimistResult._["0"];
+            result.homeDirectory = path.resolve(minimistResult._[0]);
         }
 
         if (typeof(minimistResult._[1]) === "string"){
-            result.homeDirectory = minimistResult._["1"];
+            result.outputDirectory = path.resolve(minimistResult._[1]);
         }
 
         return result;
     }
 
-    homeDirectory: string = "./";
-    outputDirectory: string = "./output/"
+    homeDirectory: string = path.resolve(".");
+    outputDirectory: string = path.resolve("output");
     serve:boolean = false;
 }

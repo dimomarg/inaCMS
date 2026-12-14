@@ -1,5 +1,6 @@
 import * as fs from "node:fs/promises";
-import type { Dirent, PathLike } from "node:fs";
+import type { Dirent } from "node:fs";
+import * as path from "node:path";
 import MarkdownIt from "markdown-it-ts";
 
 export class Article {
@@ -15,17 +16,20 @@ export class Article {
   }
 
   getName(): string{
-    return this.file.name.replace(/\.[a-z0-9]+$/i, "");
+    return path.parse(this.file.name).name;
   }
-  
+
+  getSourcePath(): string{
+    return path.join(this.file.parentPath, this.file.name);
+  }
+
   async render(): Promise<string>{
-    const filePath: string = this.file.parentPath+"/"+this.file.name;
-    const markdown: string = await fs.readFile( filePath, "utf8");
+    const markdown: string = await fs.readFile(this.getSourcePath(), "utf8");
     return MarkdownIt().render(markdown);
   }
 
-  async toFileList(): Promise<Map<PathLike, string>>{
-    const  result: Map<PathLike,string> = new Map<PathLike, string>();
+  async toFileList(): Promise<Map<string, string>>{
+    const  result: Map<string,string> = new Map<string, string>();
     const renderedArticle: string = await this.render();
     result.set(this.getName()+ ".html", renderedArticle);
     return result; 
